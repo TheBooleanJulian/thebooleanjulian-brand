@@ -128,6 +128,12 @@ description = "Chroma-key (blue/green screen) effect for images and video using 
 wave = 2
 notes = "Fork carrying AGPLv3 + commercial licence — review."
 
+[repo."bni-edm-generator"]
+status = "not-deployed"
+tier = "tool"
+venture = "accurova"
+description = "BNI Crescendo EDM and poster generator. Single-file HTML; private."
+
 [repo."bootstrap-devfolio-01"]
 tier = "archive"
 license = "keep"
