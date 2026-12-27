@@ -466,7 +466,8 @@ wave = 1
 status = "live"
 host = "cloudflare-workers"
 tier = "product"
-license = "mit"
+license = "dual-agpl"
+relicense = true
 description = "Single-file, browser-based QR code designer — no build step, no backend."
 wave = 0
 
