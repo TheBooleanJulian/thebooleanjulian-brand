@@ -550,7 +550,7 @@ venture = "accurova"
 description = "A Telegram bot + FastAPI backend that turns a photo or message into a Google Calendar event — the foundation for Accurova Calendar, a photography business operations system."
 wave = 2
 
-[repo."tbj-game-asset-factory"]
+[repo."TheBooleanJulian-game-asset-factory"]
 status = "not-deployed"
 tier = "tool"
 venture = "tbj"
