@@ -20,7 +20,11 @@ login code, it needs Julian's explicit approval (branding §14.2) and a review b
 Neither route makes the page's HTML private. Gate the *routes* (A) or the *API* (B), not the
 static page.
 
-## 2. Google Cloud client (shared by A and B)
+## 2. Google Cloud client (one for all apps)
+
+One Google Cloud project and one **Web application** OAuth client serve every app. Add each app's
+origin and redirect URI to that same client. Don't create a new client per app. The consent screen
+is set up once for the project. Separate clients per app are optional, if you want to isolate them.
 
 Human step; the Google Cloud console is the only reliable path for web OAuth clients.
 
@@ -128,3 +132,28 @@ Test with two accounts: a non-allowlisted email, an expired token, and a token w
 - Secrets: request through the secure prompt. Never print them, never commit them, never put them in a PR.
 - Record what was done in the app's README and AGENTS.md (team/AUD values stay out of public repos).
 - After setup, run the §3 verify checks and state the results in the PR.
+
+## 6. Per-app checklist (route B)
+
+Repeat for each app. Only the first two steps are human; the rest an agent can do.
+
+1. **Google (human, once per app):** add https://<app-host> to the JavaScript origins of the shared
+   client, and https://<app-host>/auth/google/callback only if using the redirect flow.
+2. **Config (agent):** Worker variables in wrangler.jsonc: GOOGLE_CLIENT_ID (not secret, same for all apps
+   unless isolated), ALLOWED_DOMAINS or OPEN_SIGNUP (	rue/alse), APP_HOST.
+3. **Secret (agent, via secure prompt):** SESSION_SECRET, a fresh random value per app, set with
+   wrangler secret put SESSION_SECRET. Never shared between apps. Never printed.
+4. **Code (agent):** the shared verifier from §4 plus the session cookie. Keep it one file per app,
+   with tests (see §7).
+5. **Data (agent, if the app stores per-user data):** its own schema and role per the DB standard,
+   with every query filtered by the verified email.
+6. **Verify:** unsigned request to a protected route → 401; forged token (wrong ud, iss, expired,
+   unverified email) → 401; a second account cannot read the first account's data.
+7. **Record:** app README and AGENTS.md list the origin, the variables (not values) and the test accounts.
+
+## 7. Tests (agent)
+
+- Sign a test JWT with a local RSA key and inject that key as the JWKS (no network). Check: valid token
+  accepted; wrong ud, iss, expired, unverified email, bad signature all rejected.
+- Cookie: tampered value rejected; expired rejected; logout clears it.
+- Run the tests before any deploy.
