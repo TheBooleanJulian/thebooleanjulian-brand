@@ -112,6 +112,7 @@ host = "local"
 tier = "tool"
 description = "Reset your AnyDesk ID cleanly — a Windows utility with backup/restore support."
 wave = 2
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 
 [repo."are-you-donkey"]
 status = "live"
