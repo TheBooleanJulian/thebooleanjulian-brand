@@ -550,6 +550,15 @@ venture = "accurova"
 description = "A Telegram bot + FastAPI backend that turns a photo or message into a Google Calendar event — the foundation for Accurova Calendar, a photography business operations system."
 wave = 2
 
+[repo."TheBooleanJulian-game-asset-factory"]
+status = "not-deployed"
+tier = "tool"
+venture = "tbj"
+host = "local"
+description = "Standardised 2D and 3D game asset production for TheBooleanJulian's games: specifications, validation, versioned assets and publishing into each game repository."
+wave = 2
+notes = "Private repo; licence not chosen yet. Local pipeline tool, not deployed. Milestone 0 (foundation) is in a PR into dev."
+
 [repo."tg-to-wa"]
 notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
 host = "local"
