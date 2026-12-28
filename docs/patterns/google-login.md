@@ -90,15 +90,23 @@ Flow:
 Reference sketch (untested; verify before use):
 ```js
 // Verify a Google ID token in a Worker. Uses WebCrypto only.
+// base64url -> bytes (JWT segments have no padding, so add it back before atob)
+function b64urlToBytes(s) {
+  let b = s.replace(/-/g, '+').replace(/_/g, '/');
+  while (b.length % 4) b += '=';
+  return Uint8Array.from(atob(b), c => c.charCodeAt(0));
+}
+const b64urlToJson = s => JSON.parse(new TextDecoder().decode(b64urlToBytes(s)));
+
 async function verifyGoogleIdToken(idToken, clientId) {
   const [h, p, s] = idToken.split('.');
-  const header = JSON.parse(atob(h.replace(/-/g, '+').replace(/_/g, '/')));
-  const claims = JSON.parse(atob(p.replace(/-/g, '+').replace(/_/g, '/')));
+  const header = b64urlToJson(h);
+  const claims = b64urlToJson(p);
   const certs = await (await fetch('https://www.googleapis.com/oauth2/v3/certs')).json();
   const jwk = certs.keys.find(k => k.kid === header.kid);
   if (!jwk) throw new Error('unknown kid');
   const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-  const bytes = Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const bytes = b64urlToBytes(s);
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, bytes, new TextEncoder().encode(h + '.' + p));
   if (!ok) throw new Error('bad signature');
   if (!['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss)) throw new Error('bad iss');
@@ -108,7 +116,6 @@ async function verifyGoogleIdToken(idToken, clientId) {
   return claims; // use claims.email (lowercase it) as the user key
 }
 ```
-Note: base64url padding is missing in the raw segments; `atob` needs padding added. Fix before use.
 
 Route B needs Julian's approval before the build (branding §14.2), and a review before deploy.
 Test with two accounts: a non-allowlisted email, an expired token, and a token with a wrong `aud`.
