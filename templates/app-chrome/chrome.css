@@ -1,0 +1,94 @@
+/* TBJ app chrome. Palette copied from tokens/unified.json (dark and light pairs).
+   Re-copy when the tokens change. Vanilla CSS, no dependencies. */
+
+/* Dark is the default. */
+:root,
+[data-theme="dark"] {
+  --tbj-bg: #05060d;
+  --tbj-surface: #0b0e1a;
+  --tbj-surface-raised: #121629;
+  --tbj-line: #262d52;
+  --tbj-line-strong: #6370b6;
+  --tbj-ink: #e8ecff;
+  --tbj-ink-muted: #9ca5d4;
+  --tbj-cyan: #00e5ff;
+  --tbj-cyan-ink: #19e6ff;
+  --tbj-on-accent: #02101a;
+}
+
+/* Light follows the OS only until the user picks a theme (data-theme absent). */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --tbj-bg: #f3f5ff;
+    --tbj-surface: #ffffff;
+    --tbj-surface-raised: #eaeefc;
+    --tbj-line: #cdd4f0;
+    --tbj-line-strong: #6c76a8;
+    --tbj-ink: #0b1030;
+    --tbj-ink-muted: #414a78;
+    --tbj-cyan: #00c8e8;
+    --tbj-cyan-ink: #00657d;
+    --tbj-on-accent: #02101a;
+  }
+}
+
+[data-theme="light"] {
+  --tbj-bg: #f3f5ff;
+  --tbj-surface: #ffffff;
+  --tbj-surface-raised: #eaeefc;
+  --tbj-line: #cdd4f0;
+  --tbj-line-strong: #6c76a8;
+  --tbj-ink: #0b1030;
+  --tbj-ink-muted: #414a78;
+  --tbj-cyan: #00c8e8;
+  --tbj-cyan-ink: #00657d;
+  --tbj-on-accent: #02101a;
+}
+
+body {
+  background: var(--tbj-bg);
+  color: var(--tbj-ink);
+}
+
+.tbj-theme-toggle {
+  font: 600 11px/14px "Chakra Petch", "Rajdhani", system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tbj-cyan-ink);
+  background: var(--tbj-surface);
+  border: 1px solid var(--tbj-line-strong);
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.tbj-theme-toggle:hover {
+  background: var(--tbj-surface-raised);
+}
+
+.tbj-theme-toggle:focus-visible {
+  outline: 2px solid var(--tbj-cyan-ink);
+  outline-offset: 2px;
+}
+
+.tbj-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--tbj-line);
+  color: var(--tbj-ink-muted);
+  font: 500 11.5px/16px "JetBrains Mono", ui-monospace, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+.tbj-footer a {
+  color: var(--tbj-cyan-ink);
+}
+
+.tbj-footer a:focus-visible {
+  outline: 2px solid var(--tbj-cyan-ink);
+  outline-offset: 2px;
+}

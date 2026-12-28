@@ -112,6 +112,7 @@ host = "local"
 tier = "tool"
 description = "Reset your AnyDesk ID cleanly — a Windows utility with backup/restore support."
 wave = 2
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 
 [repo."are-you-donkey"]
 status = "live"
@@ -127,6 +128,12 @@ license = "keep"
 description = "Chroma-key (blue/green screen) effect for images and video using OpenCV and Python."
 wave = 2
 notes = "Fork carrying AGPLv3 + commercial licence — review."
+
+[repo."bni-edm-generator"]
+status = "not-deployed"
+tier = "tool"
+venture = "accurova"
+description = "BNI Crescendo EDM and poster generator. Single-file HTML; private."
 
 [repo."bootstrap-devfolio-01"]
 tier = "archive"
@@ -299,6 +306,7 @@ description = "A premium, dependency-free photo gallery that turns any public Go
 wave = 1
 
 [repo."MacroPad"]
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 host = "local"
 tier = "tool"
 description = "AutoHotkey remapper for a 16-key + dual-encoder USB macro pad, with per-device kernel-level input capture."
@@ -418,7 +426,7 @@ description = "Telegram-native gamified task manager with Helium-3 rewards, stre
 wave = 2
 
 [repo."minutes-in-seconds"]
-notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31."
+notes = "Runs locally from 2026-12-10: too heavy for Workers; Zeabur copy ends 2026-12-31. Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 host = "local"
 tier = "product"
 description = "Speaker-diarized transcription for meetings and lectures — English & Mandarin, built with Whisper + pyannote + FastAPI."
@@ -472,12 +480,14 @@ description = "Single-file, browser-based QR code designer — no build step, no
 wave = 0
 
 [repo."readme-forge"]
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 status = "live"
 tier = "product"
 description = "Drop a GitHub repo link in, get a README written from a template — instantly."
 wave = 0
 
 [repo."rothko-cal"]
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 status = "preview"
 tier = "product"
 description = "A visual planning toolkit for turning Google Calendar into an intentional, legible system."
@@ -532,6 +542,7 @@ description = "A drag-and-drop stream overlay designer for OBS."
 wave = 1
 
 [repo."Supercalifragilisticex"]
+notes = "Default branch is master; rename to main pending (GitHub write blocked in the 2026-12-28 sync session)."
 status = "preview"
 host = "cloudflare-workers"
 tier = "tool"
