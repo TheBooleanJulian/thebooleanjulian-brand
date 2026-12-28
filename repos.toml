@@ -786,6 +786,15 @@ wave = 2
 host = "cloudflare-workers"
 data = "none"
 
+[repo."wingmates"]
+status = "preview"
+tier = "themed"
+venture = "tbj"
+description = "Aeroplane Chess with plush toys on a tabletop. Browser game with bots and online rooms."
+wave = 2
+host = "cloudflare-workers"
+data = "none"
+
 [repo."shin-sekai"]
 status = "not-deployed"
 tier = "themed"
