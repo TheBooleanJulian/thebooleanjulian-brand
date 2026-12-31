@@ -440,6 +440,16 @@ venture = "fan"
 description = "Fleet operations bot that monitors, debugs, and operates your Zeabur-hosted Telegram bots from a single chat interface."
 wave = 2
 
+[repo."museku-vrm"]
+status = "not-deployed"
+tier = "themed"
+venture = "tbj"
+description = "Museku low-poly 158 cm VRM 1.0 model: stdlib build scripts, previews and tests"
+wave = 2
+host = "local"
+data = "none"
+notes = "Private repo. Procedural build in stdlib Python; Blender is only for previews. Not a deployed service."
+
 [repo."no-safe-orbit"]
 host = "local"
 tier = "themed"
